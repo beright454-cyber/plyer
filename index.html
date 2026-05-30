@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30 Player Galaxy 8D Premium Stats</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            /* Realistic Stadium Background with a Dark Overlay */
+            background-image: 
+                linear-gradient(to bottom, rgba(5, 10, 20, 0.7), rgba(5, 10, 20, 0.9)), 
+                url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #ffffff;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .scene {
+            perspective: 1500px; 
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .stack-container {
+            position: relative;
+            width: 750px; 
+            height: 450px;
+            transform-style: preserve-3d;
+            transform: translate(-150px, -100px); 
+        }
+
+        .card {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backdrop-filter: blur(25px); 
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.5);
+            border-left: 1px solid rgba(255, 255, 255, 0.5);
+            display: flex;
+            flex-direction: column;
+            
+            /* SLOW MOTION TRANSITION */
+            transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                        opacity 1.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+                        box-shadow 1.2s ease,
+                        background 1.5s ease;
+            will-change: transform, opacity;
+            overflow: hidden;
+            transform-origin: center center; 
+        }
+
+        .card.active {
+            box-shadow: 
+                0 40px 80px -15px rgba(0, 0, 0, 0.9),
+                0 0 60px rgba(255, 0, 255, 0.4), 
+                inset 0 0 20px rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .card:not(.active) {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+        }
+
+        .header {
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0.2), transparent);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, #ffffff, #ffb6ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .slide-counter {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 6px 16px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .content {
+            padding: 30px 40px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .player-img-container {
+            position: relative;
+        }
+
+        .player-img-container::before {
+            content: '';
+            position: absolute;
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            background: linear-gradient(45deg, #00d4ff, #ff00ff);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0.4;
+            filter: blur(15px);
+            transition: opacity 1.2s;
+        }
+        
+        .card.active .player-img-container::before {
+            opacity: 1;
+            animation: pulseGlow 3s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { filter: blur(10px); }
+            100% { filter: blur(25px); }
+        }
+
+        /* --- BIG, UNCROPPED IMAGE SETTINGS --- */
+        .player-img {
+            width: 250px;  
+            height: 250px; 
+            border-radius: 12px; 
+            object-fit: contain;
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            background-color: rgba(0, 0, 0, 0.5); 
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+        }
+        
+        .stats-grid {
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.4); 
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: transform 0.5s, background 0.5s;
+        }
+
+        .card.active .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #e0f7fa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+        }
+
+        .progress-container {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            z-index: 100;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ff00ff, #00d4ff);
+            border-radius: 6px;
+            transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.8);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scene">
+        <div class="stack-container" id="stackContainer">
+            </div>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // FULL 30 PLAYER ROSTER
+        // =====================================================================
+        const playerData = [
+            // Players 1-10 (Using your specific names and fixed Google Drive links)
+            { name: "Subrata Mondal", match: 150, run: 1000, sr: 160, born: "Indian", age: 37, imageLink: "https://drive.google.com/uc?export=view&id=1oJrTStNk9CbqUHTgOfVkLwy5Svk76B_k" },
+            { name: "Neripan Biswea", match: 145, run: 980,  sr: 155, born: "Indian", age: 34, imageLink: "https://drive.google.com/uc?export=view&id=1N9gvX1zQkpxdo4bamBzQwtddGZVo99Xl" },
+            { name: "Ramesh Majhi",   match: 130, run: 850,  sr: 140, born: "Indian", age: 32, imageLink: "https://drive.google.com/uc?export=view&id=168SlcDssnLqojkxcqVMcBOWcRsiBAheU" },
+            { name: "Krishna Biswas", match: 160, run: 1100, sr: 165, born: "Indian", age: 35, imageLink: "https://drive.google.com/uc?export=view&id=12jj_sp_I6fcWQ253QcQCicI-5zMcEXKu" },
+            { name: "Nobin Biswas",   match: 120, run: 700,  sr: 135, born: "Indian", age: 30, imageLink: "" },
+            { name: "Santanu Biswas", match: 140, run: 900,  sr: 150, born: "Indian", age: 33, imageLink: "https://drive.google.com/uc?export=view&id=19xp64lRFOQSvY0rm4Q2S2p5VIqRjuL_Y" },
+            { name: "Ratan Roy",      match: 110, run: 600,  sr: 125, born: "Indian", age: 29, imageLink: "https://drive.google.com/uc?export=view&id=1ITWjWD7Xg8QS3eNclWAu4zExVCdGW7nK" },
+            { name: "Sanjiv Shaw",    match: 175, run: 1250, sr: 170, born: "Indian", age: 38, imageLink: "https://drive.google.com/uc?export=view&id=1JIVaIU-Ox6xrGqqzH5M_bkfiY8ik_PGu" },
+            { name: "Omeo Mity",      match: 105, run: 550,  sr: 120, born: "Indian", age: 28, imageLink: "https://drive.google.com/uc?export=view&id=1ESZnPHA_TaWmpeT1sHbmWXWwotk8Psr_" },
+            { name: "Dabu Maity",     match: 135, run: 800,  sr: 145, born: "Indian", age: 31, imageLink: "https://drive.google.com/uc?export=view&id=11YHOXMU0eZUWyEWTUVVfON1PNgyjyAva" },
+            
+            // Players 11-30 (Leave imageLink empty to auto-generate beautiful text avatars)
+            { name: "Amit Mondal",    match: 150, run: 1000, sr: 160, born: "Indian", age: 37, imageLink: "" },
+            { name: "Kunal Saha",     match: 142, run: 920,  sr: 152, born: "Indian", age: 36, imageLink: "" },
+            { name: "Abhishek Dutta", match: 125, run: 750,  sr: 138, born: "Indian", age: 29, imageLink: "" },
+            { name: "Nitin Verma",    match: 160, run: 1050, sr: 165, born: "Indian", age: 35, imageLink: "" },
+            { name: "Santanu Roy",    match: 135, run: 820,  sr: 142, born: "Indian", age: 31, imageLink: "" },
+            { name: "Kaushik Ghosh",  match: 148, run: 950,  sr: 158, born: "Indian", age: 34, imageLink: "" },
+            { name: "Tapan Das",      match: 115, run: 650,  sr: 128, born: "Indian", age: 28, imageLink: "" },
+            { name: "Deepak Singh",   match: 155, run: 1120, sr: 162, born: "Indian", age: 36, imageLink: "" },
+            { name: "Manoj Patel",    match: 140, run: 880,  sr: 148, born: "Indian", age: 33, imageLink: "" },
+            { name: "Sandeep Gupta",  match: 128, run: 780,  sr: 139, born: "Indian", age: 30, imageLink: "" },
+            { name: "Joy Banerjee",   match: 152, run: 1010, sr: 159, born: "Indian", age: 37, imageLink: "" },
+            { name: "Rohan Chatterjee",match: 138, run: 840, sr: 145, born: "Indian", age: 32, imageLink: "" },
+            { name: "Biplab Sarkar",  match: 145, run: 930,  sr: 154, born: "Indian", age: 35, imageLink: "" },
+            { name: "Sujit Naskar",   match: 122, run: 710,  sr: 132, born: "Indian", age: 29, imageLink: "" },
+            { name: "Tanmay Pal",     match: 158, run: 1080, sr: 164, born: "Indian", age: 36, imageLink: "" },
+            { name: "Rajib Sinha",    match: 132, run: 810,  sr: 141, born: "Indian", age: 31, imageLink: "" },
+            { name: "Ashok Dasgupta", match: 147, run: 970,  sr: 156, born: "Indian", age: 34, imageLink: "" },
+            { name: "Niladri Dey",    match: 118, run: 680,  sr: 130, born: "Indian", age: 28, imageLink: "" },
+            { name: "Gautam Roy",     match: 154, run: 1040, sr: 161, born: "Indian", age: 38, imageLink: "" },
+            { name: "Subrata Mondal (Alt)", match: 130, run: 790, sr: 138, born: "Indian", age: 30, imageLink: "" }
+        ];
+
+        // --- VIBRANT GALAXY COLOR PALETTE ---
+        const cardPalette = [
+            'linear-gradient(135deg, rgba(255, 0, 128, 0.7), rgba(75, 0, 130, 0.85))',   
+            'linear-gradient(135deg, rgba(0, 212, 255, 0.7), rgba(9, 9, 121, 0.85))',     
+            'linear-gradient(135deg, rgba(138, 43, 226, 0.7), rgba(0, 0, 0, 0.85))',      
+            'linear-gradient(135deg, rgba(255, 106, 0, 0.7), rgba(138, 43, 226, 0.85))',  
+            'linear-gradient(135deg, rgba(0, 255, 135, 0.7), rgba(0, 100, 255, 0.85))'    
+        ];
+
+        const stackContainer = document.getElementById('stackContainer');
+        const progressBar = document.getElementById('progressBar');
+        const totalCards = playerData.length;
+        let currentIndex = 0;
+        let isAnimating = false;
+
+        // --- 2. Build the DOM ---
+        playerData.forEach((player, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            
+            // Assign the repeating galaxy colors
+            card.style.background = cardPalette[index % cardPalette.length];
+
+            const displayNum = (index + 1).toString().padStart(2, '0');
+            
+            // Auto-fallback if the imageLink is empty
+            const imgUrl = player.imageLink && player.imageLink.trim() !== "" 
+                ? player.imageLink 
+                : `https://ui-avatars.com/api/?name=${player.name.replace(' ', '+')}&background=0a0f1c&color=ffffff&size=250&bold=true`;
+
+            card.innerHTML = `
+                <div class="header">
+                    <h2>${player.name}</h2>
+                    <span class="slide-counter">${displayNum} / ${totalCards}</span>
+                </div>
+                <div class="content">
+                    <div class="player-img-container">
+                        <img src="${imgUrl}" alt="${player.name}" class="player-img" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=${player.name.replace(' ', '+')}&background=0a0f1c&color=ffffff&size=250&bold=true';">
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Matches</span>
+                            <span class="stat-value">${player.match}</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Runs</span>
+                            <span class="stat-value">${player.run}</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Strike Rate</span>
+                            <span class="stat-value">${player.sr}</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Profile</span>
+                            <span class="stat-value">${player.age} / ${player.born.substring(0,3).toUpperCase()}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            stackContainer.appendChild(card);
+        });
+
+        const cards = document.querySelectorAll('.card');
+
+        // --- 3. The Slow-Motion Diagonal Fan Math ---
+        function updateCards() {
+            cards.forEach((card, index) => {
+                const relativeIndex = index - currentIndex;
+
+                if (relativeIndex < 0) {
+                    card.style.transform = `translate3d(-200px, -300px, 100px) scale(1.1)`;
+                    card.style.opacity = 0;
+                    card.style.zIndex = totalCards;
+                    card.classList.remove('active');
+                } else {
+                    const scale = Math.max(0, 1 - (relativeIndex * 0.16)); 
+                    const xOffset = relativeIndex * 130; 
+                    const yOffset = relativeIndex * 85; 
+                    const zOffset = relativeIndex * -180; 
+
+                    card.style.transform = `translate3d(${xOffset}px, ${yOffset}px, ${zOffset}px) scale(${scale})`;
+                    card.style.opacity = relativeIndex > 5 ? 0 : 1;
+                    card.style.zIndex = totalCards - relativeIndex;
+                    
+                    if(relativeIndex === 0) {
+                        card.classList.add('active');
+                    } else {
+                        card.classList.remove('active');
+                    }
+                }
+
+                // Hide cards deep in the stack to improve performance with 30 cards
+                if (relativeIndex > 6 || relativeIndex < -1) {
+                    card.style.visibility = 'hidden';
+                } else {
+                    card.style.visibility = 'visible';
+                }
+            });
+
+            // Update Progress Bar
+            const progress = ((currentIndex + 1) / totalCards) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // --- 4. Controls ---
+        function triggerAnimation(direction) {
+            if (isAnimating) return;
+            
+            if (direction === 'next' && currentIndex < totalCards - 1) {
+                currentIndex++;
+            } else if (direction === 'prev' && currentIndex > 0) {
+                currentIndex--;
+            } else {
+                return; 
+            }
+
+            isAnimating = true;
+            updateCards();
+            
+            setTimeout(() => { isAnimating = false; }, 1200); 
+        }
+
+        window.addEventListener('wheel', (e) => {
+            if (e.deltaY > 0) triggerAnimation('next');
+            else if (e.deltaY < 0) triggerAnimation('prev');
+        });
+
+        let touchStartY = 0;
+        const swipeThreshold = 50;
+
+        window.addEventListener('touchstart', (e) => { touchStartY = e.touches[0].clientY; });
+        window.addEventListener('touchend', (e) => {
+            const touchEndY = e.changedTouches[0].clientY;
+            const diff = touchStartY - touchEndY;
+            if (diff > swipeThreshold) triggerAnimation('next'); 
+            else if (diff < -swipeThreshold) triggerAnimation('prev'); 
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') triggerAnimation('next');
+            if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') triggerAnimation('prev');
+        });
+
+        // Initialize First Render
+        updateCards();
+    </script>
+</body>
+</html>

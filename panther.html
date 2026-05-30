@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wakanda Vibranium Stats</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Teko:wght@500;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* Deep, absorbing Vibranium Black to Purple Gradient */
+            background-color: #05000a;
+            background-image: radial-gradient(circle at 50% 100%, #1a0033 0%, #05000a 80%);
+            color: #e0d4ff;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* --- WAKANDAN HEXAGON KINETIC GRID --- */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(rgba(184, 41, 255, 0.15) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Ambient Kinetic Energy Glow */
+        .ambient-glow {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 600px; height: 600px;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.1) 0%, transparent 70%);
+            animation: pulseVibranium 4s ease-in-out infinite alternate;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes pulseVibranium {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            100% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+        }
+
+        .scene {
+            perspective: 1600px; 
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .stack-container {
+            position: relative;
+            width: 780px; 
+            height: 480px;
+            transform-style: preserve-3d;
+            transform: translate(-150px, -100px); 
+        }
+
+        .card {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            
+            /* Stealth Metal & Purple Glass Base */
+            background: rgba(10, 0, 20, 0.85);
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 12px;
+            
+            /* Sharp Panther Borders */
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-top: 1px solid rgba(184, 41, 255, 0.5);
+            
+            display: flex;
+            flex-direction: column;
+            
+            /* Smooth Panther Agility Transitions */
+            transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                        opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+                        box-shadow 0.6s ease,
+                        border 0.6s ease;
+            will-change: transform, opacity;
+            overflow: hidden;
+            transform-origin: center center; 
+        }
+
+        /* Active Card (Kinetic Energy Fully Charged) */
+        .card.active {
+            box-shadow: 
+                0 30px 60px -15px rgba(0, 0, 0, 1),
+                0 0 40px rgba(184, 41, 255, 0.4), 
+                inset 0 0 20px rgba(138, 43, 226, 0.3);
+            border: 2px solid #b829ff;
+            background: rgba(15, 0, 30, 0.95);
+        }
+
+        .card:not(.active) {
+            opacity: 0.7; 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.8);
+        }
+
+        .header {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, rgba(138, 43, 226, 0.2), transparent);
+            border-bottom: 2px solid rgba(138, 43, 226, 0.4);
+            position: relative;
+        }
+
+        .header h2 {
+            font-family: 'Teko', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ffffff;
+            text-shadow: 0px 0px 15px #b829ff;
+            margin-top: 5px;
+            line-height: 1;
+        }
+
+        .slide-counter {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.5rem;
+            color: #e0d4ff;
+            background: rgba(138, 43, 226, 0.2);
+            padding: 4px 15px;
+            border-radius: 4px;
+            border-left: 3px solid #b829ff;
+            letter-spacing: 1px;
+        }
+
+        .content {
+            padding: 30px 40px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 40px;
+        }
+
+        /* --- VIBRANIUM IMAGE RING --- */
+        .player-img-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%; /* Circular stealth look */
+            padding: 8px;
+            background: linear-gradient(135deg, #b829ff, #4b0082);
+            box-shadow: 0 0 25px rgba(184, 41, 255, 0.4);
+        }
+
+        .player-img-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 50%;
+            border: 2px dashed rgba(255, 255, 255, 0.6);
+            animation: spinRing 20s linear infinite;
+        }
+
+        @keyframes spinRing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .player-img {
+            width: 100%;  
+            height: 100%; 
+            border-radius: 50%;
+            object-fit: cover; /* Back to cover for circular panther style */
+            background-color: #05000a; 
+            border: 4px solid #05000a;
+        }
+        
+        /* --- KINETIC DATA GRID --- */
+        .stats-grid {
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 12px 15px;
+            background: rgba(138, 43, 226, 0.05);
+            border-radius: 8px;
+            border-bottom: 2px solid rgba(138, 43, 226, 0.2);
+            transition: all 0.4s;
+        }
+
+        .card.active .stat-item {
+            border-bottom: 2px solid #b829ff;
+            background: rgba(184, 41, 255, 0.1);
+        }
+
+        .card.active .stat-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(138, 43, 226, 0.2);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #cda4ff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-family: 'Teko', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1;
+            letter-spacing: 1px;
+            text-shadow: 0 0 8px rgba(184, 41, 255, 0.6);
+        }
+
+        /* Kinetic Energy Progress Bar */
+        .progress-container {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 450px;
+            height: 4px;
+            background: rgba(138, 43, 226, 0.2);
+            border-radius: 4px;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4b0082, #b829ff, #ffffff);
+            transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 0 0 15px #b829ff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+
+    <div class="scene">
+        <div class="stack-container" id="stackContainer">
+            </div>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // FULL 30 PLAYER ROSTER
+        // =====================================================================
+        const playerData = [
+            // Fixed Google Drive links for your first 10
+            { name: "Subrata Mondal", match: 150, run: 1000, sr: 160, born: "Indian", age: 37, imageLink: "https://drive.google.com/uc?export=view&id=1oJrTStNk9CbqUHTgOfVkLwy5Svk76B_k" },
+            { name: "Neripan Biswea", match: 145, run: 980,  sr: 155, born: "Indian", age: 34, imageLink: "https://drive.google.com/uc?export=view&id=1N9gvX1zQkpxdo4bamBzQwtddGZVo99Xl" },
+            { name: "Ramesh Majhi",   match: 130, run: 850,  sr: 140, born: "Indian", age: 32, imageLink: "https://drive.google.com/uc?export=view&id=168SlcDssnLqojkxcqVMcBOWcRsiBAheU" },
+            { name: "Krishna Biswas", match: 160, run: 1100, sr: 165, born: "Indian", age: 35, imageLink: "https://drive.google.com/uc?export=view&id=12jj_sp_I6fcWQ253QcQCicI-5zMcEXKu" },
+            { name: "Nobin Biswas",   match: 120, run: 700,  sr: 135, born: "Indian", age: 30, imageLink: "" },
+            { name: "Santanu Biswas", match: 140, run: 900,  sr: 150, born: "Indian", age: 33, imageLink: "https://drive.google.com/uc?export=view&id=19xp64lRFOQSvY0rm4Q2S2p5VIqRjuL_Y" },
+            { name: "Ratan Roy",      match: 110, run: 600,  sr: 125, born: "Indian", age: 29, imageLink: "https://drive.google.com/uc?export=view&id=1ITWjWD7Xg8QS3eNclWAu4zExVCdGW7nK" },
+            { name: "Sanjiv Shaw",    match: 175, run: 1250, sr: 170, born: "Indian", age: 38, imageLink: "https://drive.google.com/uc?export=view&id=1JIVaIU-Ox6xrGqqzH5M_bkfiY8ik_PGu" },
+            { name: "Omeo Mity",      match: 105, run: 550,  sr: 120, born: "Indian", age: 28, imageLink: "https://drive.google.com/uc?export=view&id=1ESZnPHA_TaWmpeT1sHbmWXWwotk8Psr_" },
+            { name: "Dabu Maity",     match: 135, run: 800,  sr: 145, born: "Indian", age: 31, imageLink: "https://drive.google.com/uc?export=view&id=11YHOXMU0eZUWyEWTUVVfON1PNgyjyAva" },
+            
+            // Auto-generated Wakandan avatars for the rest
+            { name: "Amit Mondal",    match: 150, run: 1000, sr: 160, born: "Indian", age: 37, imageLink: "" },
+            { name: "Kunal Saha",     match: 142, run: 920,  sr: 152, born: "Indian", age: 36, imageLink: "" },
+            { name: "Abhishek Dutta", match: 125, run: 750,  sr: 138, born: "Indian", age: 29, imageLink: "" },
+            { name: "Nitin Verma",    match: 160, run: 1050, sr: 165, born: "Indian", age: 35, imageLink: "" },
+            { name: "Santanu Roy",    match: 135, run: 820,  sr: 142, born: "Indian", age: 31, imageLink: "" },
+            { name: "Kaushik Ghosh",  match: 148, run: 950,  sr: 158, born: "Indian", age: 34, imageLink: "" },
+            { name: "Tapan Das",      match: 115, run: 650,  sr: 128, born: "Indian", age: 28, imageLink: "" },
+            { name: "Deepak Singh",   match: 155, run: 1120, sr: 162, born: "Indian", age: 36, imageLink: "" },
+            { name: "Manoj Patel",    match: 140, run: 880,  sr: 148, born: "Indian", age: 33, imageLink: "" },
+            { name: "Sandeep Gupta",  match: 128, run: 780,  sr: 139, born: "Indian", age: 30, imageLink: "" },
+            { name: "Joy Banerjee",   match: 152, run: 1010, sr: 159, born: "Indian", age: 37, imageLink: "" },
+            { name: "Rohan Chatterjee",match: 138, run: 840, sr: 145, born: "Indian", age: 32, imageLink: "" },
+            { name: "Biplab Sarkar",  match: 145, run: 930,  sr: 154, born: "Indian", age: 35, imageLink: "" },
+            { name: "Sujit Naskar",   match: 122, run: 710,  sr: 132, born: "Indian", age: 29, imageLink: "" },
+            { name: "Tanmay Pal",     match: 158, run: 1080, sr: 164, born: "Indian", age: 36, imageLink: "" },
+            { name: "Rajib Sinha",    match: 132, run: 810,  sr: 141, born: "Indian", age: 31, imageLink: "" },
+            { name: "Ashok Dasgupta", match: 147, run: 970,  sr: 156, born: "Indian", age: 34, imageLink: "" },
+            { name: "Niladri Dey",    match: 118, run: 680,  sr: 130, born: "Indian", age: 28, imageLink: "" },
+            { name: "Gautam Roy",     match: 154, run: 1040, sr: 161, born: "Indian", age: 38, imageLink: "" },
+            { name: "Subrata Mondal", match: 130, run: 790,  sr: 138, born: "Indian", age: 30, imageLink: "" }
+        ];
+
+        const stackContainer = document.getElementById('stackContainer');
+        const progressBar = document.getElementById('progressBar');
+        const totalCards = playerData.length;
+        let currentIndex = 0;
+        let isAnimating = false;
+
+        // --- 2. Build the DOM ---
+        playerData.forEach((player, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            const displayNum = (index + 1).toString().padStart(2, '0');
+            
+            // Panther styled fallback images (Purple background)
+            const imgUrl = player.imageLink && player.imageLink.trim() !== "" 
+                ? player.imageLink 
+                : `https://ui-avatars.com/api/?name=${player.name.replace(' ', '+')}&background=4b0082&color=ffffff&size=250&bold=true`;
+
+            card.innerHTML = `
+                <div class="header">
+                    <h2>${player.name}</h2>
+                    <span class="slide-counter">T-CHALLA // ${displayNum}</span>
+                </div>
+                <div class="content">
+                    <div class="player-img-container">
+                        <img src="${imgUrl}" alt="${player.name}" class="player-img" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=${player.name.replace(' ', '+')}&background=4b0082&color=ffffff&size=250&bold=true';">
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Matches</span>
+                            <span class="stat-value">${player.match}</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Runs</span>
+                            <span class="stat-value">${player.run}</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Strike Rate</span>
+                            <span class="stat-value">${player.sr}</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Origin</span>
+                            <span class="stat-value">${player.age} / ${player.born.substring(0,3).toUpperCase()}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            stackContainer.appendChild(card);
+        });
+
+        const cards = document.querySelectorAll('.card');
+
+        // --- 3. Panther Agility Fan Math ---
+        function updateCards() {
+            cards.forEach((card, index) => {
+                const relativeIndex = index - currentIndex;
+
+                if (relativeIndex < 0) {
+                    // Swiped away: Dash upwards
+                    card.style.transform = `translate3d(-100px, -400px, 100px) scale(1.05)`;
+                    card.style.opacity = 0;
+                    card.style.zIndex = totalCards;
+                    card.classList.remove('active');
+                } else {
+                    const scale = Math.max(0, 1 - (relativeIndex * 0.16)); 
+                    const xOffset = relativeIndex * 130; 
+                    const yOffset = relativeIndex * 85; 
+                    const zOffset = relativeIndex * -180; 
+
+                    card.style.transform = `translate3d(${xOffset}px, ${yOffset}px, ${zOffset}px) scale(${scale})`;
+                    card.style.zIndex = totalCards - relativeIndex;
+                    
+                    if(relativeIndex === 0) {
+                        card.style.opacity = 1;
+                        card.classList.add('active');
+                    } else {
+                        card.style.opacity = relativeIndex > 5 ? 0 : 0.7; 
+                        card.classList.remove('active');
+                    }
+                }
+
+                if (relativeIndex > 6 || relativeIndex < -1) {
+                    card.style.visibility = 'hidden';
+                } else {
+                    card.style.visibility = 'visible';
+                }
+            });
+
+            const progress = ((currentIndex + 1) / totalCards) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // --- 4. Controls ---
+        function triggerAnimation(direction) {
+            if (isAnimating) return;
+            
+            if (direction === 'next' && currentIndex < totalCards - 1) {
+                currentIndex++;
+            } else if (direction === 'prev' && currentIndex > 0) {
+                currentIndex--;
+            } else {
+                return; 
+            }
+
+            isAnimating = true;
+            updateCards();
+            
+            setTimeout(() => { isAnimating = false; }, 900); // Faster, panther-like snap
+        }
+
+        window.addEventListener('wheel', (e) => {
+            if (e.deltaY > 0) triggerAnimation('next');
+            else if (e.deltaY < 0) triggerAnimation('prev');
+        });
+
+        let touchStartY = 0;
+        const swipeThreshold = 50;
+
+        window.addEventListener('touchstart', (e) => { touchStartY = e.touches[0].clientY; });
+        window.addEventListener('touchend', (e) => {
+            const touchEndY = e.changedTouches[0].clientY;
+            const diff = touchStartY - touchEndY;
+            if (diff > swipeThreshold) triggerAnimation('next'); 
+            else if (diff < -swipeThreshold) triggerAnimation('prev'); 
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') triggerAnimation('next');
+            if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') triggerAnimation('prev');
+        });
+
+        // Initialize First Render
+        updateCards();
+    </script>
+</body>
+</html>
